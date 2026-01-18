@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samurai Wok - Суши-ресторан</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#EB5E28',
+                        'secondary': '#CCC5B9',
+                        'dark': '#403D39',
+                        'black': '#252422',
+                        'light': '#FFFCF2',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="min-h-screen bg-light">
+    <!-- Шапка -->
+    <header class="bg-light shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Логотип -->
+                <div class="flex items-center space-x-3">
+                    <a href="main.html" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-utensils text-light text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-black">Samurai Wok</h1>
+                            <p class="text-xs text-secondary">Суши-ресторан</p>
+                        </div>
+                    </a>
+                </div>
+                <!-- Навигация -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#menu" class="text-dark hover:text-primary font-medium">Меню</a>
+                    <a href="#about" class="text-dark hover:text-primary font-medium">О нас</a>
+                    <a href="#contacts" class="text-dark hover:text-primary font-medium">Контакты</a>
+                </nav>
+                <!-- Кнопки -->
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="text-dark hover:text-primary">
+                        <i class="fas fa-user text-xl"></i>
+                    </a>
+                    <a href="bucket.html" class="text-dark hover:text-primary">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Главный баннер -->
+    <section class="bg-black text-light py-20 md:py-32">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                Суши с характером<br>
+                <span class="text-primary">самурая</span>
+            </h2>
+            <p class="text-xl md:text-2xl text-secondary mb-8 max-w-2xl mx-auto">
+                Традиции Востока встречаются с энергией современного города
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#menu" 
+                   class="bg-primary text-light px-8 py-3 rounded-lg font-semibold hover:bg-primary/90">
+                    Смотреть меню
+                </a>
+                <a href="register.html" 
+                   class="bg-transparent border-2 border-primary text-primary px-8 py-3 rounded-lg font-semibold hover:bg-primary hover:text-light">
+                    Создать аккаунт
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Меню -->
+    <section id="menu" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Популярные блюда</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Суши 1: Запеченный Сёгун -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://tm.s-sushi.ru/upload/iblock/139/vbi46h6jatcceaoqut76xwei9p4iq189.png" 
+                             alt="Запеченный Сёгун"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 text-black">Запеченный Сёгун</h3>
+                        <p class="text-dark text-sm mb-3">Креветка, лосось, сыр, соус унаги</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-black text-lg">480 ₽</span>
+                            <a href="bucket.html" class="bg-primary text-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-primary/90">
+                                <i class="fas fa-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Суши 2: Калифорния с лососем -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://ekb.sushidok.ru/wp-content/uploads/2020/05/kaliforniya-s-lososem.jpg" 
+                             alt="Калифорния с лососем"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 text-black">Калифорния с лососем</h3>
+                        <p class="text-dark text-sm mb-3">Лосось, авокадо, огурец, икра масаго</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-black text-lg">420 ₽</span>
+                            <a href="bucket.html" class="bg-primary text-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-primary/90">
+                                <i class="fas fa-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Суши 3: Запеченная Калифорния -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://lobnya.japanesesushi.ru/wp-content/uploads/2021/06/zapech-kaliforniya1080x720-1080x720-3.jpg" 
+                             alt="Запеченная Калифорния"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 text-black">Запеченная Калифорния</h3>
+                        <p class="text-dark text-sm mb-3">Креветка, сыр, соус спайси, кунжут</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-black text-lg">520 ₽</span>
+                            <a href="bucket.html" class="bg-primary text-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-primary/90">
+                                <i class="fas fa-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <!-- Суши 4: Филадельфия -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://img.freepik.com/premium-photo/philadelphia-sushi-roll-laying-white-background_711700-24171.jpg?semt=ais_hybrid&w=740" 
+                             alt="Филадельфия"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 text-black">Филадельфия</h3>
+                        <p class="text-dark text-sm mb-3">Лосось, сыр, огурец, авокадо</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-black text-lg">460 ₽</span>
+                            <a href="bucket.html" class="bg-primary text-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-primary/90">
+                                <i class="fas fa-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Суши 5: Дракон -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://back.sunrisefood.md/storage/uploads/products/images/BvPkSs9FdYSeXExQFkmBSnUlXxxd0jfiNjr9KyJO.png" 
+                             alt="Ролл Дракон"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 text-black">Ролл Дракон</h3>
+                        <p class="text-dark text-sm mb-3">Угорь, авокадо, огурец, соус унаги</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-black text-lg">550 ₽</span>
+                            <a href="bucket.html" class="bg-primary text-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-primary/90">
+                                <i class="fas fa-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Суши 6: Темпура -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://static.tildacdn.com/stor3562-6638-4664-b331-643363356237/54438776.jpg" 
+                             alt="Креветка темпура"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 text-black">Креветка темпура</h3>
+                        <p class="text-dark text-sm mb-3">Креветка в кляре, авокадо, соус спайси</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-black text-lg">490 ₽</span>
+                            <a href="bucket.html" class="bg-primary text-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-primary/90">
+                                <i class="fas fa-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- О нас -->
+    <section id="about" class="py-16 bg-black/5">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-black mb-6">О нас</h2>
+                <p class="text-lg text-dark mb-6">
+                    <strong class="text-black">Samurai Wok</strong> — это динамичный ресторан азиатской кухни, где встречаются многовековые традиции Востока и энергия современного города.
+                </p>
+                <p class="text-secondary mb-8">
+                    Мы создали место для тех, кто ценит не только насыщенный вкус, но и скорость, качество и яркие впечатления от каждого приема пищи.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="register.html" 
+                       class="bg-primary text-light px-6 py-3 rounded-lg font-semibold hover:bg-primary/90">
+                        Зарегистрироваться
+                    </a>
+                    <a href="login.html" 
+                       class="border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-light">
+                        Войти в аккаунт
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Контакты -->
+    <section id="contacts" class="py-16 bg-black text-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Контакты</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <i class="fas fa-map-marker-alt text-primary text-2xl mb-4"></i>
+                    <p class="font-semibold">Адрес</p>
+                    <p class="text-secondary">г. Новосибирск, ул. Красный проспект, 1</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-phone text-primary text-2xl mb-4"></i>
+                    <p class="font-semibold">Телефон</p>
+                    <p class="text-secondary">+7 (999) 123-45-67</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-clock text-primary text-2xl mb-4"></i>
+                    <p class="font-semibold">Время работы</p>
+                    <p class="text-secondary">Ежедневно 10:00 - 23:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-black border-t border-dark py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-secondary mb-4">© 2026 Samurai Wok. Все права защищены.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="login.html" class="text-secondary hover:text-primary">Вход</a>
+                <a href="register.html" class="text-secondary hover:text-primary">Регистрация</a>
+                <a href="profile.html" class="text-secondary hover:text-primary">Профиль</a>
+                <a href="#" class="text-secondary hover:text-primary">Политика конфиденциальности</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - Samurai Wok</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#EB5E28',
+                        'secondary': '#CCC5B9',
+                        'dark': '#403D39',
+                        'black': '#252422',
+                        'light': '#FFFCF2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-light flex items-center justify-center">
+    <div class="max-w-md w-full mx-4">
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <a href="main.html" class="inline-flex items-center text-dark mb-6">
+                <i class="fas fa-arrow-left mr-2"></i>
+                На главную
+            </a>
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-plus text-light text-2xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-black">Регистрация</h2>
+            </div>
+            <form action="profile.html" method="GET">
+                <div class="mb-4">
+                    <label class="block text-dark mb-2">Имя</label>
+                    <input type="text" name="name" required 
+                           class="w-full px-4 py-3 border border-secondary rounded-lg"
+                           placeholder="Ваше имя">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-dark mb-2">Email</label>
+                    <input type="email" name="email" required 
+                           class="w-full px-4 py-3 border border-secondary rounded-lg"
+                           placeholder="ваш@email.com">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-dark mb-2">Пароль</label>
+                    <input type="password" name="password" required 
+                           class="w-full px-4 py-3 border border-secondary rounded-lg"
+                           placeholder="••••••••">
+                </div>
+                <div class="mb-6">
+                    <label class="flex items-start">
+                        <input type="checkbox" required class="mt-1 mr-2">
+                        <span class="text-dark text-sm">
+                            Я соглашаюсь с условиями использования
+                        </span>
+                    </label>
+                </div>
+                <button type="submit" 
+                        class="w-full bg-primary text-light py-3 rounded-lg font-semibold hover:bg-primary/90 mb-4">
+                    Зарегистрироваться
+                </button>
+            </form>
+            <div class="text-center pt-6 border-t border-secondary">
+                <p class="text-dark mb-2">Уже есть аккаунт?</p>
+                <a href="login.html" class="inline-block w-full border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-light">
+                    Войти
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
