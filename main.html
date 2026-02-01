@@ -21,6 +21,17 @@
         }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .dark body { background-color: #121212; color: #e0e0e0; }
+        .dark .bg-light { background-color: #121212; }
+        .dark .bg-white { background-color: #1e1e1e; }
+        .dark .text-black { color: #ffffff; }
+        .dark .text-dark { color: #cccccc; }
+        .dark .text-secondary { color: #888888; }
+        .dark .bg-black { background-color: #000000; }
+        .dark .border-secondary { border-color: #333; }
+        .dark #theme-toggle i { color: #fbbf24; }
+    </style>
 </head>
 <body class="min-h-screen bg-light">
     <!-- Шапка -->
@@ -47,6 +58,9 @@
                 </nav>
                 <!-- Кнопки -->
                 <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="text-dark hover:text-primary">
+                        <i class="fas fa-moon text-xl"></i>
+                    </button>
                     <a href="login.html" class="text-dark hover:text-primary">
                         <i class="fas fa-user text-xl"></i>
                     </a>
@@ -255,5 +269,24 @@
             </div>
         </div>
     </footer>
+    <script>
+        const toggle = document.getElementById('theme-toggle');
+        const icon = toggle?.querySelector('i');
+        if (toggle && icon) {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                icon.className = 'fas fa-sun text-xl';
+            }
+            toggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                localStorage.setItem('theme', 
+                    document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+                );
+                icon.className = document.documentElement.classList.contains('dark') 
+                    ? 'fas fa-sun text-xl' 
+                    : 'fas fa-moon text-xl';
+            });
+        }
+    </script>
 </body>
 </html>

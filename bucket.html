@@ -21,6 +21,17 @@
             }
         }
     </script>
+    <style>
+        .dark body { background-color: #121212; color: #e0e0e0; }
+        .dark .bg-light { background-color: #121212; }
+        .dark .bg-white { background-color: #1e1e1e; }
+        .dark .text-black { color: #ffffff; }
+        .dark .text-dark { color: #cccccc; }
+        .dark .text-secondary { color: #888888; }
+        .dark .bg-black { background-color: #000000; }
+        .dark .border-secondary { border-color: #333; }
+        .dark #theme-toggle i { color: #fbbf24; }
+    </style>
 </head>
 <body class="min-h-screen bg-light">
     <!-- Шапка сайта -->
@@ -45,10 +56,13 @@
                 </nav>
                 
                 <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="text-dark hover:text-primary">
+                        <i class="fas fa-moon text-xl"></i>
+                    </button>
                     <a href="profile.html" class="text-dark hover:text-primary">
                         <i class="fas fa-user text-xl"></i>
                     </a>
-                    <a href="bucket.html" class="text-primary">
+                    <a href="bucket.html" class="text-primary relative">
                         <i class="fas fa-shopping-cart text-xl"></i>
                         <span class="absolute -top-2 -right-2 bg-primary text-light text-xs w-5 h-5 rounded-full">2</span>
                     </a>
@@ -115,9 +129,9 @@
                         <p class="text-sm text-dark">Без учета доставки</p>
                     </div>
                 </div>
-                <!-- Кнопка -->
+                <!-- Кнопка (ИСПРАВЛЕНА) -->
                 <div class="mt-8">
-                    <a href="profile.html" class="w-full block bg-primary text-light py-4 rounded-xl font-semibold text-lg text-center hover:bg-primary/90">
+                    <a href="profile.html#order-form" class="w-full block bg-primary text-light py-4 rounded-xl font-semibold text-lg text-center hover:bg-primary/90">
                         Оформить заказ
                     </a>
                     <p class="text-center text-sm text-dark mt-2">
@@ -176,5 +190,24 @@
             </div>
         </div>
     </footer>
+    <script>
+        const toggle = document.getElementById('theme-toggle');
+        const icon = toggle?.querySelector('i');
+        if (toggle && icon) {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                icon.className = 'fas fa-sun text-xl';
+            }
+            toggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                localStorage.setItem('theme', 
+                    document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+                );
+                icon.className = document.documentElement.classList.contains('dark') 
+                    ? 'fas fa-sun text-xl' 
+                    : 'fas fa-moon text-xl';
+            });
+        }
+    </script>
 </body>
 </html>
